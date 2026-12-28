@@ -1,0 +1,45 @@
+{
+  "name": "mars-polymarket-server",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsx watch ./index.ts",
+    "start:prod": "tsx ./index.ts",
+    "analyze:market-maker": "tsx scripts/analyze-market-maker.ts",
+    "analyze:complete-set-maker": "tsx scripts/analyze-complete-set-maker.ts",
+    "analyze:settlement-sweep": "tsx scripts/analyze-settlement-sweep.ts",
+    "analyze:resolution-lock": "tsx scripts/analyze-resolution-lock.ts",
+    "postinstall": "patch-package",
+    "test": "tsx test/polymarket-claim.test.ts && tsx test/v2-follower-fills.test.ts && tsx test/copy-trade-balance-error.test.ts && tsx test/copy-trade-mode.test.ts && tsx test/strategy-registry.test.ts && tsx test/strategy-start-alias.test.ts && tsx test/settlement-sweep-window.test.ts && tsx test/market-data-rollover.test.ts && tsx test/resolution-lock.test.ts && tsx test/copy-trade-follower-feeds.test.ts && tsx test/copy-trade-sizing-risk.test.ts && tsx test/claim-report.test.ts && tsx test/best-quote.test.ts"
+  },
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.13",
+    "@types/node": "^17.0.14",
+    "patch-package": "^8.0.1",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@polymarket/client": "^0.6.0",
+    "axios": "^1.13.2",
+    "crypto-js": "^4.1.1",
+    "csv-parse": "^6.1.0",
+    "dotenv": "^16.0.0",
+    "ethers": "5.8",
+    "ethers-v5": "npm:ethers@^5.8.0",
+    "express": "^4.17.2",
+    "pm2": "^7.0.3",
+    "simple-node-logger": "^21.8.12",
+    "socket.io": "^4.7.5",
+    "ts-node": "^10.8.0",
+    "tsx": "^4.21.0",
+    "ws": "^8.19.0"
+  }
+}

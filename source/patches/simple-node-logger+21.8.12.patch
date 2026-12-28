@@ -1,0 +1,16 @@
+diff --git a/node_modules/simple-node-logger/lib/AbstractAppender.js b/node_modules/simple-node-logger/lib/AbstractAppender.js
+index 98391af..13013cd 100644
+--- a/node_modules/simple-node-logger/lib/AbstractAppender.js
++++ b/node_modules/simple-node-logger/lib/AbstractAppender.js
+@@ -62,9 +62,9 @@ const AbstractAppender = function(options) {
+             return '';
+         }
+ 
+-        if (util.isArray( msg )) {
++        if (Array.isArray( msg )) {
+             const list = msg.map(function(item) {
+-                if (util.isDate( item )) {
++                if (item instanceof Date) {
+                     return apdr.formatDate( item );
+                 } else {
+                     return apdr.formatObject( item );
