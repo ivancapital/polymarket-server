@@ -45,8 +45,8 @@ npm start              # restarts whenever a source file changes
 ```
 
 `GET http://localhost:3330/` answers `*** trading server is running! ***`
-when the server is up. At startup the server prints a 16-character access code
-to the console; clients need it to [log in](#authentication).
+when the server is up. At startup the server prints a new 16-character
+access code to the console, unless you set `ACCESS_CODE`; clients need it to [log in](#authentication).
 
 ## Configuration
 
@@ -56,6 +56,7 @@ Settings are read from `source/.env`. Never commit that file.
 |---|---|---|
 | `HTTP_PORT` | `3330` in `env.example` | HTTP API port |
 | `SOCKET_PORT` | `3331` in `env.example` | Socket.IO port; it accepts connections, but nothing is broadcast on it yet |
+| `ACCESS_CODE` | random on every start | the code clients log in with; exactly 16 ASCII characters without spaces. Use a random value, not a word or phrase |
 | `ALCHEMY_API_KEY` | required | Polygon RPC, plus the `mempool` and `logs` subscriptions |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | off | Telegram notifications; both are needed |
 | `POLYGON_MIN_GAS_GWEI` | `30` | minimum priority fee for on-chain transactions |
@@ -135,9 +136,8 @@ parameters.
 3. Encrypt each payload with AES-256-CBC, using that key and the access code as
    the IV.
 
-The key changes on every server start. The access code is a hash of the `.ts`
-files under `source/`, so it changes whenever any of them does. After a restart,
-log in and open the session again.
+The key changes on every server start, and so does the access code unless
+`ACCESS_CODE` is set. After a restart, log in and open the session again.
 
 ```js
 import { createCipheriv, createDecipheriv, pbkdf2Sync } from "node:crypto";
@@ -241,7 +241,7 @@ npx tsc --noEmit                       # type check
 | Symptom | Cause |
 |---|---|
 | `ALCHEMY_API_KEY is required in .env` | the key is missing, or the server was not started from `source` |
-| `invalid login password.` | wrong access code (it changes with the source), or the clocks disagree |
+| `invalid login password.` | wrong access code (it changes on every start unless `ACCESS_CODE` is set), or the clocks disagree |
 | `invalid data parameter.` | payload encrypted with an old key; log in again |
 | `invalid session key.` | the server restarted or the session was stopped; start a new session |
 | `Unsupported strategyType '...'` | `strategyType` is not one of the names under [Strategies](#strategies) or their short forms |

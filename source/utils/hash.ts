@@ -1,6 +1,4 @@
-import fs from "fs";
 import { createCipheriv, pbkdf2Sync, randomBytes } from "crypto";
-import path from "path";
 import SHA256 from "crypto-js/sha256";
 import CryptoJS from "crypto-js";
 
@@ -13,10 +11,6 @@ const toHex = (wordArray: CryptoJS.lib.WordArray): string => {
 
 const hexToWordArray = (hex: string): CryptoJS.lib.WordArray => {
   return CryptoJS.enc.Hex.parse(hex);
-}
-
-const shortHash16 = (hexHash: string): string => {
-  return hexHash.slice(0, 16);
 }
 
 export const merkleRoot = (hashes: string[]): string => {
@@ -46,50 +40,28 @@ export const merkleRoot = (hashes: string[]): string => {
   return level[0];
 }
 
-const merkleRootFromFiles16 = (files: string[]): string => {
-  const leafHashes = files.map((file) => {
-    const data = fs.readFileSync(path.resolve(file));
-    const hash = SHA256(CryptoJS.lib.WordArray.create(data));
-    return toHex(hash);
-  });
+/** The code is also the AES-CBC IV, so it must be exactly 16 one-byte characters. */
+const ACCESS_CODE_PATTERN = /^[\x21-\x7e]{16}$/;
 
-  const rootHex = merkleRoot(leafHashes);
-  const short16 = shortHash16(rootHex);
-
-  return short16;
-}
-
-const getTsFiles = (dir: string, fileList: string[] = []): string[] => {
-  const files = fs.readdirSync(dir);
-
-  for (const file of files) {
-    const fullPath = path.join(dir, file);
-    const stat = fs.statSync(fullPath);
-
-    // Skip excluded directories
-    if (stat.isDirectory()) {
-      if (file === "node_modules" || file === "log") continue;
-      getTsFiles(fullPath, fileList); // recurse
-    } else {
-      // Only .ts (exclude .d.ts if needed)
-      if (fullPath.endsWith(".ts") && !fullPath.endsWith(".d.ts")) {
-        fileList.push(fullPath);
-      }
-    }
-  }
-
-  return fileList;
-}
-
-export const generateKeys = () => {
+/**
+ * Sets the access code clients log in with, and a new encryption key.
+ *
+ * The code comes from ACCESS_CODE, or is random for this start. It must never be derived from the
+ * source files: they are public, so anyone could work it out.
+ */
+export const generateKeys = (): void => {
   if (aes_iv != "")
-    return aes_iv;
+    return;
 
-  const files = getTsFiles("./");
-  aes_iv = merkleRootFromFiles16(files);
+  const configuredCode = process.env.ACCESS_CODE?.trim();
+  if (configuredCode && !ACCESS_CODE_PATTERN.test(configuredCode))
+    throw new Error("ACCESS_CODE must be exactly 16 ASCII characters without spaces.");
+
+  aes_iv = configuredCode || randomBytes(12).toString("base64url");
   aes_key = CryptoJS.lib.WordArray.random(16).toString(CryptoJS.enc.Hex);
 
-  console.log(aes_iv);
+  // Console only: the logger would write the code to the log files.
+  console.log(configuredCode ? "access code: set by ACCESS_CODE" : `access code: ${aes_iv}`);
 }
 
 export const encryptData = (value: string) => {

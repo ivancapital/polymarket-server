@@ -12,7 +12,7 @@
     "analyze:settlement-sweep": "tsx scripts/analyze-settlement-sweep.ts",
     "analyze:resolution-lock": "tsx scripts/analyze-resolution-lock.ts",
     "postinstall": "patch-package",
-    "test": "tsx test/polymarket-claim.test.ts && tsx test/v2-follower-fills.test.ts && tsx test/copy-trade-balance-error.test.ts && tsx test/copy-trade-mode.test.ts && tsx test/strategy-registry.test.ts && tsx test/strategy-start-alias.test.ts && tsx test/settlement-sweep-window.test.ts && tsx test/market-data-rollover.test.ts && tsx test/resolution-lock.test.ts && tsx test/copy-trade-follower-feeds.test.ts && tsx test/copy-trade-sizing-risk.test.ts && tsx test/claim-report.test.ts && tsx test/best-quote.test.ts"
+    "test": "tsx test/access-code.test.ts && tsx test/polymarket-claim.test.ts && tsx test/v2-follower-fills.test.ts && tsx test/copy-trade-balance-error.test.ts && tsx test/copy-trade-mode.test.ts && tsx test/strategy-registry.test.ts && tsx test/strategy-start-alias.test.ts && tsx test/settlement-sweep-window.test.ts && tsx test/market-data-rollover.test.ts && tsx test/resolution-lock.test.ts && tsx test/copy-trade-follower-feeds.test.ts && tsx test/copy-trade-sizing-risk.test.ts && tsx test/claim-report.test.ts && tsx test/best-quote.test.ts"
   },
   "author": "",
   "license": "ISC",
