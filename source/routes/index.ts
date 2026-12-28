@@ -5,7 +5,7 @@ import { listTradeStrategies } from '../strategies/registry';
 
 export const assignRoutes = (app: Application) => {
   app.get("/", async (req: Request, res: Response): Promise<Response> => {
-    return res.status(200).send("*** mars trading server is running! ***");
+    return res.status(200).send("*** trading server is running! ***");
   });
 
   // session

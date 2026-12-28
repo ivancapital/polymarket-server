@@ -4,7 +4,7 @@ import { logger } from "../monitor/logger";
 let warnedDisabled = false;
 
 /**
- * Sends one Telegram message (bot: @marstrading9999_bot).
+ * Sends one Telegram message.
  *
  * The text is POSTed as JSON. It used to travel in a URL query string, where a `+` arrived as a
  * space and a `&` or `#` cut the message short, so a claim reported as "(+2.00)" read "( 2.00)".

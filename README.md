@@ -1,4 +1,4 @@
-# mars-polymarket-server
+# polymarket-server
 
 A Node.js/TypeScript server that runs automated trading strategies on
 [Polymarket](https://polymarket.com), mainly on the crypto up/down markets
@@ -44,7 +44,7 @@ cp env.example .env    # then set ALCHEMY_API_KEY
 npm start              # restarts whenever a source file changes
 ```
 
-`GET http://localhost:3330/` answers `*** mars trading server is running! ***`
+`GET http://localhost:3330/` answers `*** trading server is running! ***`
 when the server is up. At startup the server prints a 16-character access code
 to the console; clients need it to [log in](#authentication).
 

@@ -21,8 +21,8 @@ const main = async () : Promise<void> => {
   // start server
   try {
     app.listen(process.env.HTTP_PORT, async (): Promise<void> => {
-      logger.info(`mars polymarket server started.`);
-      logger.info(`mars polymarket server listening on ${process.env.HTTP_PORT} port...`);
+      logger.info(`polymarket server started.`);
+      logger.info(`polymarket server listening on ${process.env.HTTP_PORT} port...`);
 
       try {
         generateKeys();

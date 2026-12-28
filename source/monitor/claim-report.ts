@@ -4,8 +4,6 @@ import type { ClaimResult } from "../models/trade";
 import type { PolyMarketClient } from "../services/polymarket";
 
 /**
- * Claim reporting, modelled on the sibling project mars-polytrade-lead.
- *
  * Every successful redemption is announced, winner or loser. A redeemed losing position pays
  * nothing and leaves the balance where it was, and reporting only balance moves let exactly those
  * pass in silence. Passes that redeem nothing stay quiet; the claim loop runs on a timer and most
